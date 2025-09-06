@@ -62,8 +62,16 @@ Important:
 
 def show_authentication_page():
     """Show authentication page with login and signup options"""
-    st.title("🎯 Smart Resume ATS")
-    st.markdown("### Welcome to the Resume Analysis System")
+    # Add a beautiful header
+    st.markdown("""
+    <div style="text-align: center; padding: 2rem; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
+                border-radius: 15px; margin-bottom: 2rem; color: white;">
+        <h1 style="color: white; margin: 0; font-size: 3rem; text-shadow: 2px 2px 4px rgba(0,0,0,0.3);">🎯 Smart Resume ATS</h1>
+        <p style="font-size: 1.2rem; margin: 1rem 0 0 0; opacity: 0.9;">Transform Your Resume Into a Job-Winning Document</p>
+    </div>
+    """, unsafe_allow_html=True)
+    
+    st.markdown("### 🔐 Welcome to the Resume Analysis System")
     
     # Initialize session state for showing login/signup
     if 'show_login' not in st.session_state:
@@ -148,8 +156,14 @@ def show_main_application():
         st.session_state.resume_text = ''
 
     if page == "Resume Analysis":
-        st.title("Smart Application Tracking System")
-        st.text("Improve Your Resume ATS")
+        # Beautiful header
+        st.markdown("""
+        <div style="text-align: center; padding: 2rem; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
+                    border-radius: 15px; margin-bottom: 2rem; color: white;">
+            <h1 style="color: white; margin: 0; font-size: 2.5rem; text-shadow: 2px 2px 4px rgba(0,0,0,0.3);">🎯 Smart Application Tracking System</h1>
+            <p style="font-size: 1.1rem; margin: 1rem 0 0 0; opacity: 0.9;">Improve Your Resume ATS Compatibility</p>
+        </div>
+        """, unsafe_allow_html=True)
         
         jd = st.text_area("Paste the Job Description")
         uploaded_file = st.file_uploader("Upload Your Resume", type="pdf", help="Please upload the pdf")
@@ -233,7 +247,14 @@ def show_main_application():
                 st.error("Please upload a PDF resume first.")
 
     elif page == "Analysis Results":
-        st.title("📊 Resume Analysis Results")
+        # Beautiful header
+        st.markdown("""
+        <div style="text-align: center; padding: 2rem; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
+                    border-radius: 15px; margin-bottom: 2rem; color: white;">
+            <h1 style="color: white; margin: 0; font-size: 2.5rem; text-shadow: 2px 2px 4px rgba(0,0,0,0.3);">📊 Resume Analysis Results</h1>
+            <p style="font-size: 1.1rem; margin: 1rem 0 0 0; opacity: 0.9;">Your Personalized ATS Analysis Report</p>
+        </div>
+        """, unsafe_allow_html=True)
         
         if st.session_state.analysis_results is None:
             st.warning("⚠️ Please analyze your resume first in the Resume Analysis page.")
@@ -485,13 +506,14 @@ def show_main_application():
 
 def main():
     """Main application function"""
-    # Set page config
-    st.set_page_config(
-        page_title="Smart Resume ATS",
-        page_icon="🎯",
-        layout="wide",
-        initial_sidebar_state="expanded"
-    )
+    # Import and apply custom theme
+    from custom_theme import apply_custom_theme, apply_page_config
+    
+    # Apply page configuration
+    apply_page_config()
+    
+    # Apply custom theme
+    apply_custom_theme()
     
     # Check authentication status
     if not auth_manager.is_authenticated():
